@@ -1,6 +1,6 @@
 interface:
-  display_name: "App Store Marketing Screenshots"
-  short_description: "Turn real app screens into consistent App Store screenshots"
-  default_prompt: "Use $app-store-marketing to create one preview from my real app screens and approved copy, then apply the approved layout to the full set."
+  display_name: "App Store Connect Launch & Marketing"
+  short_description: "Evidence-based ASO metadata, CVR copy, official case teardowns, marketing screenshots, and App Review pre-flight"
+  default_prompt: "Use $app-store-marketing to prepare an evidence-based App Store Connect package (ASO metadata, CVR copy and screenshot script, live official competitor teardown, and review checklist) or render App Store marketing screenshots."
 policy:
   allow_implicit_invocation: true

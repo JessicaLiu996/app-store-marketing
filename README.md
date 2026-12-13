@@ -1,49 +1,85 @@
-# App Store Marketing Screenshots
-**Agent Skill · App Store Screenshot Design**
+# App Store Connect Launch & Marketing
+**Agent Skill · Evidence-Based ASO, CVR, Official Case Teardowns & Screenshot Design**
 
-Turn real app captures and approved copy into a set of App Store screenshots with consistent typography, framing, and spacing.
+Turn a real app and verified Apple official data into a complete, ready-to-paste App Store Connect launch package — covering search discovery (ASO), product page conversion (CVR), pixel-accurate marketing screenshots, and first-pass App Review compliance.
 
-## What you get
+## What v2.0 Delivers
 
-Start with a single PNG proof and an editable JSON layout. Once you approve the design, the agent can apply it across the remaining screens and prepare an overview for side-by-side review. You can also request an existing layout at a different device size.
+Built on two evidence pillars — **Apple official guidelines** (`[Apple Official]`) and **live official App Store data** (`[Case Insight]`) — this skill supports either a full launch workflow or individual modules:
 
-The default portrait layout is **1206 × 2622 px**. A short headline and supporting line sit above the real interface. The phone fades into the background at the bottom. Check [Apple's screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) for your target slot before exporting.
+1. **Module 1 — ASO Discovery (Exposure)**: Verified App Name (`<=30`), Subtitle (`<=30`), Keywords (`<=100`), categories, promoted IAP display names, multi-locale expansion strategy, and Apple Ads Search Popularity integration rules.
+2. **Module 2 — CVR Conversion (Click & Download)**:
+   - Live official competitor & benchmark teardowns powered by `scripts/fetch_appstore.py` (Apple Marketing Tools RSS charts, iTunes Search/Lookup API, and public `apps.apple.com` pages — no third-party scrapers required).
+   - Promotional Text (`<=170`), above-the-fold Description (`<=4,000`), What's New, Golden First-3-Screens narrative scripts, and Product Page Optimization (PPO) test hypotheses.
+   - Local macOS Swift screenshot compositor (`scripts/compose.swift`) for opaque sRGB PNGs (default **1206 × 2622 px** portrait) with editable JSON layouts.
+3. **Module 3 — First-Pass Review Checklist**: Concise compliance pre-flight for Guidelines 2.3, 3.1.2, and 5.1, plus a copy-paste App Review Information template.
 
 ## Install
 
-Use Node.js and npm with a compatible agent. Run the following command and select your agent when prompted.
+Use Node.js and npm with a compatible agent:
 
 ```sh
 npx skills add JessicaLiu996/app-store-marketing
 ```
 
-Verify that `app-store-marketing` appears in your agent's skill list. The bundled renderer requires macOS, a working Swift toolchain, and the fonts specified in your layout. It uses system frameworks and runs locally.
+Verify that `app-store-marketing` appears in your agent's skill list.
+- `scripts/fetch_appstore.py` uses Python 3 standard library only (zero third-party dependencies).
+- `scripts/compose.swift` requires macOS, a working Swift toolchain, and the fonts specified in your layout.
 
-## Try the skill
+## Try the Skill
 
-Attach a real screenshot, your brand wordmark or font, and the approved copy. An example request for a journal app might read as follows.
+**Full App Store Connect package:**
+> Use `$app-store-marketing` to prepare a US App Store Connect launch package for my habit journal app. Fetch 3 direct competitors from the US App Store, deliver ASO metadata with character counts, CVR copy, a Golden First-3-Screens script, and the App Review checklist. Tag every decision with `[Apple Official]` or `[Case Insight]`.
 
-> Use $app-store-marketing to make one 1206 × 2622 portrait proof from my calendar screen. Use “Revisit any day” as the headline and “Pick a date to see what you wrote.” as the subtitle. Keep the date selector above the fade. Return the PNG and the editable layout for review.
+**Screenshot proof & batch (original workflow, fully preserved):**
+> Use `$app-store-marketing` to make one 1206 × 2622 portrait proof from my calendar screen. Use "Revisit any day" as the headline and "Pick a date to see what you wrote." as the subtitle. Keep the date selector above the fade. Return the PNG and the editable layout for review.
 
-Confirm that the headline is readable at store size and that the feature is visible before requesting the rest of the set. The skill prepares files for review. It does not submit them to App Store Connect.
+## Run Bundled Tools Directly
 
-## Run the renderer directly
+### 1. Official App Store Data Fetcher (Python 3 stdlib)
 
-The repository includes an [example layout](examples/layout.json) with illustrative copy. From a checkout on macOS, place your own upright 1206 × 2622 screenshot at `examples/screen.png`. Change the sample brand and copy to match your app. For a different source size, update the crop in source pixels.
+```sh
+# Search the App Store
+python3 skills/app-store-marketing/scripts/fetch_appstore.py search --term "DailyBean" --country us --limit 5
+
+# Fetch official top charts (top-free / top-paid)
+python3 skills/app-store-marketing/scripts/fetch_appstore.py chart --country us --chart top-free --limit 10
+
+# Lookup full metadata + webpage subtitle/IAPs and generate a reusable case file
+python3 skills/app-store-marketing/scripts/fetch_appstore.py case --term "DailyBean" --country us --out skills/app-store-marketing/cases/dailybean-us.md
+```
+
+### 2. Local Screenshot Compositor (macOS Swift)
+
+The repository includes an [example layout](examples/layout.json) with illustrative copy. Place your own upright 1206 × 2622 screenshot at `examples/screen.png`, update the brand/copy, and run:
 
 ```sh
 swift skills/app-store-marketing/scripts/compose.swift examples/layout.json
 ```
 
-The command writes `examples/output/preview.png` and `examples/output/report.json`. Reusing the same paths replaces these outputs. The report records source paths, measured text, and device geometry. Remove private paths before sharing it.
+This writes `examples/output/preview.png` and `examples/output/report.json`. Check [Apple's screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) for your target slot before exporting.
 
-A local run with a real calendar screenshot produced this line of output. The screenshot stays outside the repository.
+## Skill Structure
 
 ```text
-1206 × 2622, opaque sRGB PNG; uniform UI scale 0.791045; phone bottom 2753.1
+skills/app-store-marketing/
+├── SKILL.md                        # Main workflow orchestrator
+├── agents/openai.yaml              # Agent interface metadata
+├── references/
+│   ├── aso-rules.md                # Module 1: Official search indexing, fields, localization & Apple Ads rules
+│   ├── cvr-playbook.md             # Module 2: Product page anatomy, teardown framework, copy, visuals & PPO
+│   ├── review-checklist.md         # Module 3: Guidelines 2.3/3.1.2/5.1 & App Review template
+│   ├── visual-profile.md           # Default screenshot visual hierarchy and styling
+│   ├── compositor.md               # Swift compositor JSON schema
+│   └── submission.md               # Screenshot pixel specs and sips verification
+├── scripts/
+│   ├── fetch_appstore.py           # Official Apple data collector (RSS + iTunes API + apps.apple.com)
+│   └── compose.swift               # Local macOS Swift screenshot renderer
+└── cases/
+    ├── README.md                   # Case library standards and index
+    ├── dailybean-us.md             # Verified US benchmark teardown
+    └── dailybean-cn.md             # Verified CN benchmark teardown (incl. subtitle, IAP & privacy)
 ```
-
-See the [layout settings](skills/app-store-marketing/references/visual-profile.md), [JSON field reference](skills/app-store-marketing/references/compositor.md), and [export checks](skills/app-store-marketing/references/submission.md).
 
 ## License
 
