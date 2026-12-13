@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+.venv/
+__pycache__/
+.build/
+.swiftpm/
+DerivedData/
+dist/
+output/
+examples/screen.png
+*.xcuserstate

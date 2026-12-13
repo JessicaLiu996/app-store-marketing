@@ -1,0 +1,20 @@
+{
+  "canvas": { "width": 1206, "height": 2622, "background": "#FFFFFF" },
+  "output": "output/preview.png",
+  "report": "output/report.json",
+  "texts": [
+    { "text": "Journal", "font": "HelveticaNeue-Bold", "size": 60, "top": 118, "color": "#202020", "maxWidth": 1000 },
+    { "text": "Revisit any day", "font": "PingFangSC-Semibold", "size": 96, "top": 240, "color": "#202020", "maxWidth": 1056 },
+    { "text": "Pick a date to see what you wrote.", "font": "PingFangSC-Regular", "size": 44, "top": 388, "color": "#777777", "maxWidth": 1056 }
+  ],
+  "glows": [
+    { "x": 110, "y": 1390, "radiusX": 440, "radiusY": 1010, "color": "#BEDBFF", "opacity": 0.38 },
+    { "x": 1096, "y": 1440, "radiusX": 440, "radiusY": 970, "color": "#BEDBFF", "opacity": 0.34 }
+  ],
+  "phone": {
+    "source": "screen.png",
+    "crop": { "x": 0, "y": 0, "width": 1206, "height": 2622 },
+    "x": 112, "top": 651, "width": 982, "border": 14, "radius": 142, "borderColor": "#202020"
+  },
+  "fade": { "startY": 2190, "endY": 2570, "color": "#FFFFFF" }
+}
